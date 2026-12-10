@@ -1,0 +1,101 @@
+/* ---------- الافتتاحية: يُرسم الحجر ثم نعبر من خلاله ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 500; display: grid; place-items: center;
+  background: var(--pearl);
+  transition: opacity 0.9s ease, visibility 0s 0.9s;
+}
+.intro.is-out { opacity: 0; visibility: hidden; }
+.intro-in { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.intro-gem { width: min(30vw, 128px); overflow: visible; transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1); }
+.intro-gem path { fill: none; stroke: var(--dusty); stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s var(--ease) 0.2s forwards; }
+.intro-gem .intro-table { stroke: var(--lavender); animation-delay: 0.7s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.intro-name { font: 700 clamp(2.4rem, 9vw, 3.6rem) var(--f-ruqaa); color: var(--midnight); opacity: 0; animation: fade-in 0.8s ease 1s forwards; }
+@keyframes fade-in { to { opacity: 1; } }
+.intro.is-out .intro-gem { transform: scale(30); }
+.intro.is-out .intro-name { animation: none; opacity: 0; }
+
+/* ---------- الهيدر ---------- */
+.hdr {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-inline: var(--gutter);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.hdr.is-stuck { background: rgba(247, 247, 252, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--silver); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--midnight); font: 700 2rem/1 var(--f-ruqaa); }
+.hdr-nav { display: flex; gap: clamp(18px, 3vw, 40px); margin-inline: auto; }
+.hdr-nav a { text-decoration: none; font-weight: 500; font-size: 0.98rem; color: var(--text-2); padding: 6px 0; background: linear-gradient(var(--dusty), var(--dusty)) 100% 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease), color 0.3s; }
+.hdr-nav a:hover { color: var(--ink); background-size: 100% 1px; }
+.hdr-cta { text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--midnight); border: 1px solid var(--midnight); border-radius: 4px; padding: 9px 18px; transition: background 0.3s, color 0.3s; }
+.hdr-cta:hover { background: var(--midnight); color: #fff; }
+@media (max-width: 860px) { .hdr-nav { display: none; } .hdr { justify-content: space-between; } }
+
+/* ---------- الهيرو ---------- */
+.hero {
+  position: relative; overflow: clip;
+  padding: calc(var(--header-h) + clamp(24px, 4vw, 56px)) var(--gutter) clamp(64px, 8vw, 112px);
+  background:
+    radial-gradient(70% 60% at 22% 42%, rgba(170, 183, 234, 0.4), transparent 70%),
+    radial-gradient(40% 40% at 92% 8%, rgba(235, 221, 203, 0.6), transparent 70%),
+    var(--pearl);
+}
+.hero-in {
+  max-width: var(--maxw); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 6vw, 96px); align-items: center;
+  min-height: calc(100svh - var(--header-h) - 120px);
+}
+.hero-title { font-size: var(--fs-hero); line-height: 1.2; text-wrap: balance; color: var(--ink); margin-bottom: 0.45em; }
+.hl { display: block; overflow: hidden; padding-block: 0.06em; }
+.hl > span { display: block; }
+.hero-lead { max-width: 30em; font-size: var(--fs-lead); color: var(--text-2); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2rem; }
+
+/* الفعل: تظهر الحركة بعد انتهاء الافتتاحية (html.ready) */
+.js .hl > span { transform: translateY(112%); }
+.js.ready .hl > span { transform: none; transition: transform 1.2s var(--ease) calc(var(--i) * 0.14s + 0.1s); }
+.js .hero-lead, .js .hero-cta { opacity: 0; transform: translateY(14px); }
+.js.ready .hero-lead, .js.ready .hero-cta { opacity: 1; transform: none; transition: opacity 1s var(--ease) 0.6s, transform 1s var(--ease) 0.6s; }
+.js .hero-art { opacity: 0; }
+.js.ready .hero-art { opacity: 1; transition: opacity 1.6s ease 0.2s; }
+
+/* تكوين الفستان والخاتم */
+.hero-art { position: relative; container-type: inline-size; width: min(100%, 520px); aspect-ratio: 400 / 510; margin-inline: auto; }
+.hero-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translate(-5%, 4.5%); }
+.hero-outline polygon { fill: none; stroke: var(--silver); stroke-width: 1.2; }
+.hero-dress {
+  position: absolute; inset: 0; --c: 7cqw; overflow: hidden;
+  clip-path: polygon(0 var(--c), var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  background: #8C9ABD;
+}
+.hero-dress img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; transform: translate3d(0, calc(var(--py, 0px) * -0.5), 0) scale(1.08); }
+.hero-ring {
+  position: absolute; width: 44%; inset-inline-start: -12%; bottom: -8%;
+  filter: drop-shadow(0 22px 26px rgba(35, 44, 91, 0.38));
+  transform: translate3d(0, calc(var(--py, 0px) * 0.8), 0);
+}
+
+.pear { position: relative; aspect-ratio: 0.84 / 1; }
+.pear img { width: 100%; height: 100%; object-fit: cover; clip-path: url(#pear-clip); }
+.pear-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pear-line path { fill: none; stroke: #fff; stroke-width: 4; }
+
+/* لمعة الألماس */
+.spark {
+  position: absolute; width: 10%; aspect-ratio: 1; background: #fff; pointer-events: none;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0; animation: spark 4.4s ease-in-out var(--d) infinite;
+}
+.spark--s { width: 6.5%; }
+@keyframes spark {
+  0%, 52%, 100% { opacity: 0; transform: scale(0.2) rotate(0); }
+  68% { opacity: 1; transform: scale(1) rotate(25deg); }
+  84% { opacity: 0; transform: scale(0.4) rotate(50deg); }
+}
+
+@media (max-width: 860px) {
+  .hero-in { grid-template-columns: 1fr; gap: 48px; min-height: 0; }
+  .hero-art { width: min(82%, 400px); }
+  .hero-ring { inset-inline-start: -10%; }
+}

@@ -1,0 +1,32 @@
+/* ============================================================
+   الهوية البصرية: مأخوذة من الفستان (لافندر وأزرق رمادي) ومن الخاتم (أزرق ياقوتي وفضي)
+   ============================================================ */
+:root {
+  --pearl: #F7F7FC;        /* أبيض لؤلؤي */
+  --mist: #ECEFFA;         /* لافندر مخفف جداً */
+  --lavender: #AAB7EA;     /* لافندر بلو (الفستان) */
+  --lavender-soft: #D7DDF6;
+  --dusty: #6D7DBA;        /* دَستي بلو */
+  --midnight: #232C5B;     /* ظل تنورة الفستان */
+  --ink: #171D45;
+  --silver: #C6CCDC;
+  --champagne: #EBDDCB;    /* شامبين ناعم (خشب صورة الخاتم) */
+  --sapphire: #2B78C4;     /* أزرق الماس (لمسات فقط) */
+  --text-2: #454E7E;
+  --wa: #1B9C4F;
+
+  --f-display: 'Amiri', serif;
+  --f-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --f-ruqaa: 'Aref Ruqaa', 'Amiri', serif;
+  --f-kufi: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+  --f-katibeh: 'Katibeh', 'Amiri', serif;
+
+  --fs-hero: clamp(2.3rem, 1rem + 3.7vw, 4.4rem);
+  --fs-h2: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+
+  --gutter: clamp(20px, 6vw, 96px);
+  --maxw: 1240px;
+  --header-h: 68px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

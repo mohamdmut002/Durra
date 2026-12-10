@@ -1,0 +1,64 @@
+/* ============================================================
+   وجوه الدعوات. كل المقاسات بوحدة cqw لتكبر وتصغر بنفس النسب.
+   ============================================================ */
+.iv-shell { container-type: inline-size; width: 100%; }
+.iv { position: relative; aspect-ratio: 100 / 143; overflow: hidden; isolation: isolate; text-align: center; font-family: var(--f-body); }
+.iv-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.iv-body { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+.iv-r { display: block; }
+
+@keyframes iv-tw { 0%, 100% { opacity: 0.2; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } }
+
+/* حركة ظهور التفاصيل في المعاينة */
+.iv--anim .iv-r { opacity: 0; transform: translateY(2.6cqw); filter: blur(0.9cqw); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); }
+.is-open .iv--anim .iv-r { opacity: 1; transform: none; filter: none; transition-delay: calc(var(--i) * 0.13s + 0.9s); }
+
+/* ---------- 1) لافندر الحرير: مستوحى من الفستان ---------- */
+.iv--lavender { background: linear-gradient(180deg, #DFE5F9 0%, #B7C2EE 46%, #8E9CD8 100%); color: #1F2858; border-radius: 3cqw; }
+.iv-folds {
+  position: absolute; inset: 30% 0 0; z-index: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0 1.4cqw, rgba(255, 255, 255, 0) 1.4cqw 4cqw, rgba(40, 52, 130, 0.1) 4cqw 5.4cqw, rgba(255, 255, 255, 0) 5.4cqw 8cqw);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); mask-image: linear-gradient(180deg, transparent, #000 45%);
+}
+.iv-dots i { position: absolute; z-index: 2; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #E9ECFF 60%, rgba(255, 255, 255, 0.2)); box-shadow: 0 0 1.2cqw rgba(255, 255, 255, 0.9); animation: iv-tw var(--t) ease-in-out var(--dl) infinite; }
+.iv--lavender .iv-body { justify-content: center; padding: 15cqw 10cqw 8cqw; }
+.iv--lavender .iv-bow { width: 21cqw; margin-bottom: 2cqw; }
+.iv--lavender .iv-bow .bow { display: block; width: 100%; height: auto; filter: drop-shadow(0 1cqw 1.4cqw rgba(40, 52, 130, 0.25)); }
+.iv--lavender .iv-kicker { font-size: 3.5cqw; line-height: 1.7; }
+.iv--lavender .iv-name { font: 700 18cqw/1.14 var(--f-ruqaa); color: #1F2858; }
+.iv--lavender .iv-and { font: 400 7cqw/1 var(--f-display); opacity: 0.75; }
+.iv-pearls { display: flex; gap: 2cqw; margin: 4.5cqw 0 3.5cqw; }
+.iv-pearls i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 18%, #EDE9F6 50%, #B9B4D0); box-shadow: 0 0.2cqw 0.5cqw rgba(30, 40, 100, 0.3); }
+.iv--lavender .iv-date { font: 700 6.2cqw/1.5 var(--f-display); }
+.iv--lavender .iv-time { font-size: 3.9cqw; margin-top: 0.4cqw; }
+.iv--lavender .iv-venue { margin-top: 4cqw; font-size: 4cqw; line-height: 1.7; font-weight: 500; }
+
+/* ---------- 2) الياقوت الأزرق: مستوحى من الخاتم ---------- */
+.iv--sapphire {
+  background: radial-gradient(120% 70% at 50% 0%, #3E4EA3 0%, #222C66 46%, #141A3F 100%); color: #EEF1FF;
+  clip-path: polygon(0 6cqw, 6cqw 0, calc(100% - 6cqw) 0, 100% 6cqw, 100% calc(100% - 6cqw), calc(100% - 6cqw) 100%, 6cqw 100%, 0 calc(100% - 6cqw));
+}
+.iv-sky i { position: absolute; z-index: 0; border-radius: 50%; background: #DCE6FF; box-shadow: 0 0 1.4cqw #9DB6FF; animation: iv-tw var(--t) ease-in-out var(--dl) infinite; }
+.iv--sapphire .iv-body { justify-content: space-between; padding: 11.5cqw 10cqw 10.5cqw; }
+.iv-grp { display: flex; flex-direction: column; align-items: center; gap: 2.4cqw; }
+.iv--sapphire .iv-gem { width: 16cqw; }
+.iv--sapphire .iv-gem .gem { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 3cqw rgba(90, 162, 230, 0.65)); }
+.iv--sapphire .iv-kicker { font-size: 3.3cqw; color: #C6CCDC; line-height: 1.7; max-width: 66cqw; }
+.iv--sapphire .iv-name { font: 700 12.5cqw/1.25 var(--f-kufi); color: #fff; }
+.iv-dia { display: flex; justify-content: center; }
+.iv-dia span { display: block; width: 2.6cqw; height: 2.6cqw; background: #C6CCDC; transform: rotate(45deg); }
+.iv--sapphire .iv-date { display: flex; flex-direction: column; align-items: center; border-block: 0.28cqw solid rgba(198, 204, 220, 0.6); padding: 2cqw 7cqw; }
+.iv--sapphire .iv-date small { font-size: 3.5cqw; color: #C6CCDC; line-height: 1.6; }
+.iv--sapphire .iv-date b { font: 700 6.4cqw/1.4 var(--f-display); }
+.iv--sapphire .iv-time { font-size: 3.8cqw; }
+.iv--sapphire .iv-venue { font-size: 3.8cqw; line-height: 1.7; font-weight: 500; }
+
+/* ---------- 3) اللؤلؤ والشامبين ---------- */
+.iv--pearl { background: linear-gradient(165deg, #FCFAF8 0%, #F4ECE3 58%, #EADDCC 100%); color: #36417F; border-radius: 50cqw 50cqw 3cqw 3cqw; }
+.iv--pearl .iv-body { align-items: flex-start; justify-content: center; padding: 33cqw 12cqw 12cqw 24cqw; }
+.iv--pearl .iv-kicker { font-size: 3.4cqw; color: #5B6490; margin-bottom: 3cqw; text-align: start; line-height: 1.7; }
+.iv--pearl .iv-name { font: 400 21cqw/1 var(--f-katibeh); color: #36417F; }
+.iv--pearl .iv-and { font: 400 6.5cqw/1 var(--f-display); margin: 1.2cqw 4cqw; color: #6D7DBA; }
+.iv--pearl .iv-time { margin-top: 6cqw; font-size: 3.9cqw; }
+.iv--pearl .iv-venue { margin-top: 3cqw; font-size: 3.9cqw; line-height: 1.7; text-align: start; border-inline-start: 0.4cqw solid #6D7DBA; padding-inline-start: 3cqw; }
+.iv--pearl .iv-vdate { position: absolute; left: 8.5cqw; top: 44cqw; z-index: 3; writing-mode: vertical-rl; font: 700 4.8cqw/1.2 var(--f-display); color: #36417F; }

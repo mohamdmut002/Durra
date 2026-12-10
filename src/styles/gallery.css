@@ -1,0 +1,44 @@
+.gallery {
+  padding-block: clamp(72px, 10vw, 140px);
+  background: linear-gradient(180deg, var(--pearl) 0%, var(--mist) 100%);
+}
+.gal {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px); align-items: start;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.gal-item:nth-child(1) { padding-top: clamp(0px, 4vw, 64px); }
+.gal-item:nth-child(3) { padding-top: clamp(0px, 8vw, 120px); }
+
+.gal-card { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: center; }
+.gal-shadow { display: block; filter: drop-shadow(0 34px 34px rgba(35, 44, 91, 0.3)); }
+.gal-face {
+  display: block;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease);
+}
+/* ظهور البطاقات: ستارة تُرفع من الأسفل */
+.js .gal-item:not(.in) .gal-face { clip-path: inset(100% 0 0 0); }
+.js .gal-item.in .gal-face { clip-path: inset(-8% -8% -8% -8%); transition: clip-path 1.3s var(--ease) calc(var(--i) * 0.16s), transform 0.5s var(--ease); }
+
+.gal-sheen {
+  position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(60cqw 60cqw at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.42), transparent 62%);
+}
+@media (hover: hover) { .gal-card:hover .gal-sheen { opacity: 1; } }
+
+.gal-cap { display: block; margin-top: 26px; }
+.gal-style { display: block; font: 700 1.5rem/1.4 var(--f-display); color: var(--ink); }
+.gal-where { display: block; color: var(--text-2); font-size: 0.95rem; }
+.gal-open {
+  display: inline-block; margin-top: 8px; font-weight: 600; font-size: 0.95rem; color: var(--midnight);
+  padding-bottom: 2px; background: linear-gradient(var(--sapphire), var(--sapphire)) 100% 100% / 100% 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+.gal-card:hover .gal-open { background-size: 0 1px; }
+.gal-note { margin-top: clamp(40px, 6vw, 72px); text-align: center; font-size: 0.92rem; color: var(--text-2); }
+
+@media (max-width: 860px) {
+  .gal { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; gap: 56px; }
+  .gal-item:nth-child(n) { padding-top: 0; }
+}
